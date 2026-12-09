@@ -6,6 +6,10 @@ Configure physical outputs in the desktop app. Configure which effects feed thos
 
 Open **Output devices**, enable the interface connected to your transducer amplifier, and check its state. **Refresh** rescans connected devices. Keep the amplifier low while identifying outputs, then use **Test** to play a short tone.
 
+![Output devices workspace showing interface selection, requested and actual buffers, Test buttons and Windows volume hold](images/output-devices.png)
+
+*The device list before enabling an output. The first row is a preview device; available hardware varies by computer. An inactive device shows “Actual: not opened”.*
+
 | Control or readout | How to use it |
 | --- | --- |
 | WASAPI exclusive | Select a dedicated Windows playback endpoint. While TAKT owns it exclusively, other programs cannot play through it. Selecting your default speakers can silence normal system audio. |
@@ -23,6 +27,10 @@ Avoid enabling two routes to the same hardware while identifying a problem. The 
 
 The bridge reads frequency and gain from ShakeIt renderers implementing `IToneRenderer`. Other renderer types are skipped. The parametric engine effect is unsupported in 1.0.2. The IPC channel map has space for 32 physical channels and a snapshot can hold up to 256 voices.
 
+![Channels & dynamics workspace with channel names and gain controls beside the live mix comparison graph](images/channels-and-dynamics.png)
+
+*Sample channels illustrate the layout. The graph displays the built-in demo signal while idle; playback replaces it with the selected channel's signal.*
+
 ## Tune overlapping effects
 
 Start with **6 dB headroom** and an **85% limiter knee**. Headroom attenuates the mixed signal before limiting, giving simultaneous effects more space. The setting spans 0–12 dB. Raising it reduces the level sent onward. The knee sets where soft peak limiting begins, from 70% to 95% of full scale. A lower knee starts compressing peaks earlier. Channel gain also affects how often a channel reaches the knee.
@@ -32,5 +40,9 @@ While running a combination of effects you recognize, compare the pre- and post-
 ## Daily operation
 
 **Overview** summarizes engines, channels and recent signal. **Diagnostics** shows output status and provides **Open log folder**. Its optional ten-click benchmark compares the TAKT path (labeled **PULS**) with SimHub native shared-mode output captured through Windows loopback. Select the corresponding target and follow the prompts to click SimHub Test. These software timing measurements exclude mechanical transducer response.
+
+![Overview workspace showing device and channel counts, actual buffer status and recent output](images/overview.png)
+
+*Overview before setup: no active devices or channels, a disconnected plugin and a flat recent-output trace.*
 
 In **Settings**, **Start with SimHub** lets the plugin launch the app, **Close with SimHub** exits once a previously connected plugin stops sending its heartbeat, and **Start minimized** opens TAKT in the notification area. The window's close button sends TAKT to the tray. To release the devices and stop the process, choose **Exit** from the tray icon. [Updates](updates.md) · [Troubleshooting](troubleshooting.md)

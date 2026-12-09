@@ -4,6 +4,10 @@ TAKT sends SimHub haptic effects to bass shakers and tactile transducers connect
 
 **Version 1.0.2** adds automatic downloads of stable releases and asks before installing them. If you have 1.0.1, install 1.0.2 manually once. [Download the stable release](https://github.com/DSuzuki35/takt/releases/latest)
 
+![TAKT 1.0.2 Channels & dynamics workspace with a raw-versus-processed waveform, mix headroom and per-channel gain controls](docs/images/channels-and-dynamics.png)
+
+*Channels & dynamics in 1.0.2. This preview uses sample channels and the built-in demo waveform; no audio outputs are active. [Explore the interface](docs/user-guide.md).*
+
 ## Get started
 
 1. Use Windows 10 or 11 x64 with the **.NET Desktop Runtime 10 x64**. Install SimHub for game effects. [Microsoft runtime downloads](https://dotnet.microsoft.com/download/dotnet/10.0) · [SimHub](https://www.simhubdash.com/)

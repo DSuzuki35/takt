@@ -20,6 +20,10 @@ Keep the original three files inside the extracted `SimHubPlugin` folder, too. W
 
 ## First output
 
+![TAKT Output devices page before setup, with enable checkboxes, buffer selectors and device Test buttons](images/output-devices.png)
+
+*Enable the interface connected to your amplifier. The screenshot shows inactive outputs and one preview row; your device names will differ.*
+
 1. Launch `App\TAKT.exe` normally. Start with a low amplifier level. Under **Output devices**, enable your haptic interface and check that its state becomes **Running**.
 2. Press **Test** on that device. Under **Channels & dynamics**, test individual channels, give them names you recognize in SimHub, and select **Save**.
 3. Start SimHub. Enable the **TAKT** plugin if prompted and open the **TAKT** page. In the embedded effect profile, assign a tone-based effect to one of the channels you just named. Test the effect there, then try it with game telemetry.
