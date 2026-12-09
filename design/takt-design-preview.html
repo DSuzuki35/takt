@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TAKT · design package</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..900&family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0B0D12; --panel:#12151D; --line:#1C2030;
+    --paper:#F5F6F8; --paper-line:#DDE0E8;
+    --uv:#7059DD; --trace:#E8EAF0; --dim:#8A90A2;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--ink);color:var(--trace);font-family:Inter,system-ui,sans-serif;padding:40px 24px 80px}
+  .wrap{max-width:1040px;margin:0 auto}
+  .eyebrow{font-family:'DM Mono',monospace;color:var(--uv);font-size:13px;letter-spacing:.04em}
+  h1{font-family:Archivo,sans-serif;font-weight:800;font-stretch:87.5%;letter-spacing:.06em;font-size:44px;margin:6px 0 4px}
+  .sub{color:var(--dim);font-size:14px;margin-bottom:36px}
+  h2{font-family:'DM Mono',monospace;font-weight:500;font-size:13px;letter-spacing:.06em;color:var(--dim);text-transform:lowercase;margin:44px 0 14px;border-top:1px solid var(--line);padding-top:18px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:760px){.grid{grid-template-columns:1fr}}
+  .card{border:1px solid var(--line);border-radius:12px;padding:22px;background:var(--panel)}
+  .card.light{background:var(--paper);border-color:var(--paper-line);color:#14161C}
+  .card h3{font:600 12px Inter;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin:0 0 16px}
+  .card.light h3{color:#7A7F8E}
+  .row{display:flex;align-items:flex-end;gap:22px;flex-wrap:wrap}
+  .sz{display:flex;flex-direction:column;align-items:center;gap:6px}
+  .sz small{font-family:'DM Mono',monospace;font-size:10px;color:var(--dim)}
+  .tint{display:flex;gap:26px;align-items:center;flex-wrap:wrap}
+  .tint .sw{display:flex;flex-direction:column;align-items:center;gap:6px}
+  /* lockups */
+  .lockup{display:flex;align-items:center;gap:14px}
+  .lockup .mark{color:var(--uv)}
+  .word{font-family:Archivo,sans-serif;font-weight:800;font-stretch:87.5%;letter-spacing:.09em;font-size:34px;line-height:1}
+  .card.light .word{color:#14161C}
+  .stack{display:flex;flex-direction:column;gap:26px}
+  .comment{font-family:'DM Mono',monospace;font-size:15px;color:var(--dim)}
+  .comment b{color:var(--uv);font-weight:500}
+  .cursor{display:inline-block;width:.55em;height:1.05em;background:var(--uv);vertical-align:text-bottom;margin-left:2px;animation:blink 1.1s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+  @media(prefers-reduced-motion:reduce){.cursor{animation:none}}
+  /* tokens */
+  .tokens{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+  .tok{border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  .tok .chip{height:56px}
+  .tok .meta{padding:10px 12px;font-family:'DM Mono',monospace;font-size:11px;color:var(--dim)}
+  .tok .meta b{display:block;color:var(--trace);font-weight:500;margin-bottom:2px}
+  .tile-row{display:flex;gap:22px;align-items:flex-end;flex-wrap:wrap}
+  .tile-row img,.tile-row svg{border-radius:22.5%}
+  .note{color:var(--dim);font-size:13px;line-height:1.6;max-width:640px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">// takt<span class="cursor"></span></div>
+  <h1>TAKT</h1>
+  <div class="sub">Design package · direct haptics bridge · WASAPI exclusive · Dan Suzuki product family</div>
+
+  <h2>icon — mono (currentColor)</h2>
+  <div class="grid">
+    <div class="card"><h3>Dark</h3><div class="row" id="d1"></div></div>
+    <div class="card light"><h3>Light</h3><div class="row" id="l1"></div></div>
+  </div>
+
+  <h2>icon — color (active pulse in ultraviolet)</h2>
+  <div class="grid">
+    <div class="card"><h3>Dark</h3><div class="row" id="d2"></div></div>
+    <div class="card light"><h3>Light</h3><div class="row" id="l2"></div></div>
+  </div>
+
+  <h2>icon — small variant (favicon / tray, ≤20 px)</h2>
+  <div class="grid">
+    <div class="card"><h3>Dark</h3><div class="row" id="d3"></div></div>
+    <div class="card light"><h3>Light</h3><div class="row" id="l3"></div></div>
+  </div>
+
+  <h2>currentColor tint demo</h2>
+  <div class="card"><div class="tint" id="tints"></div></div>
+
+  <h2>app tile (taskbar / installer / store)</h2>
+  <div class="card">
+    <div class="tile-row" id="tiles"></div>
+    <p class="note" style="margin-bottom:0;margin-top:18px">Oscilloscope graticule at 2 px on #1C2030 — visible at 256 px, disappears politely below 64 px. Trace glow baked into the SVG filter.</p>
+  </div>
+
+  <h2>wordmark &amp; lockups</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Dark</h3>
+      <div class="stack">
+        <div class="word">TAKT</div>
+        <div class="lockup"><span class="mark" id="lk1"></span><span class="word">TAKT</span></div>
+        <div class="comment">// takt <b>— der Taktgeber für deine Haptik</b></div>
+      </div>
+    </div>
+    <div class="card light">
+      <h3>Light</h3>
+      <div class="stack">
+        <div class="word">TAKT</div>
+        <div class="lockup"><span class="mark" id="lk2" style="color:#7059DD"></span><span class="word">TAKT</span></div>
+        <div class="comment" style="color:#7A7F8E">// takt <b style="color:#7059DD">— direct haptics bridge</b></div>
+      </div>
+    </div>
+  </div>
+
+  <h2>tokens</h2>
+  <div class="tokens">
+    <div class="tok"><div class="chip" style="background:#7059DD"></div><div class="meta"><b>Ultraviolet</b>#7059DD · accent</div></div>
+    <div class="tok"><div class="chip" style="background:#0B0D12"></div><div class="meta"><b>Ink</b>#0B0D12 · bg dark</div></div>
+    <div class="tok"><div class="chip" style="background:#12151D"></div><div class="meta"><b>Panel</b>#12151D · surface</div></div>
+    <div class="tok"><div class="chip" style="background:#1C2030"></div><div class="meta"><b>Graticule</b>#1C2030 · lines</div></div>
+    <div class="tok"><div class="chip" style="background:#E8EAF0"></div><div class="meta"><b>Trace</b>#E8EAF0 · fg dark</div></div>
+    <div class="tok"><div class="chip" style="background:#F5F6F8"></div><div class="meta"><b>Paper</b>#F5F6F8 · bg light</div></div>
+  </div>
+  <p class="note" style="margin-top:16px">Type: <b style="color:var(--trace)">Archivo 800, width 87.5, +9% tracking</b> for the wordmark · <b style="color:var(--trace)">DM Mono</b> for eyebrows and data · <b style="color:var(--trace)">Inter</b> for UI body. Amber Gold #F59E0B stays reserved for Telemetra pro-tier surfaces — TAKT never uses it.</p>
+</div>
+
+<script>
+const MONO  = '<path d="M2.5 16.5 H6.5 V7.5 H11.5 V16.5 H16.5 V7.5 H21.5"/>';
+const SMALL = '<path d="M3 17 H7.5 V7 H16.5 V17 H21"/>';
+const COLOR = '<path d="M2.5 16.5 H6.5" stroke="currentColor"/><path d="M6.5 16.5 V7.5 H11.5 V16.5" stroke="#7059DD"/><path d="M11.5 16.5 H16.5 V7.5 H21.5" stroke="currentColor"/>';
+
+function svg(inner,s,sw,multi){
+  return `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" ${multi?'':'stroke="currentColor"'} stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round">${inner}</svg>`;
+}
+function fill(id,inner,sw,sizes,multi){
+  document.getElementById(id).innerHTML = sizes.map(s=>`<div class="sz">${svg(inner,s,sw,multi)}<small>${s}</small></div>`).join('');
+}
+fill('d1',MONO,1.75,[16,20,24,32,48,96]);
+fill('l1',MONO,1.75,[16,20,24,32,48,96]);
+fill('d2',COLOR,1.75,[16,20,24,32,48,96],true);
+fill('l2',COLOR,1.75,[16,20,24,32,48,96],true);
+fill('d3',SMALL,2.25,[14,16,20,24,32]);
+fill('l3',SMALL,2.25,[14,16,20,24,32]);
+
+const tints=['#E8EAF0','#7059DD','#8A90A2','#2DD4BF','#F59E0B'];
+document.getElementById('tints').innerHTML = tints.map(c=>`<div class="sw" style="color:${c}">${svg(MONO,40,1.75)}<small style="font-family:'DM Mono',monospace;font-size:10px;color:var(--dim)">${c}</small></div>`).join('');
+
+const TILE = `<g clip-path="url(#tile{ID})"><rect width="512" height="512" fill="#0B0D12"/><g stroke="#1C2030" stroke-width="2"><path d="M128 0 V512 M256 0 V512 M384 0 V512"/><path d="M0 128 H512 M0 256 H512 M0 384 H512"/></g><path d="M56 352 H140 V160 H246 V352 H352 V160 H456" fill="none" stroke="#7059DD" stroke-width="34" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow{ID})"/></g>`;
+function tile(s,id){
+  return `<div class="sz"><svg width="${s}" height="${s}" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg"><defs><clipPath id="tile${id}"><rect width="512" height="512" rx="115"/></clipPath><filter id="glow${id}" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="10" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>${TILE.replaceAll('{ID}',id)}</svg><small>${s}</small></div>`;
+}
+document.getElementById('tiles').innerHTML=[256,128,64,48,32].map((s,i)=>tile(s,i)).join('');
+
+document.getElementById('lk1').innerHTML=svg(MONO,34,1.75);
+document.getElementById('lk2').innerHTML=svg(MONO,34,1.75);
+</script>
+</body>
+</html>

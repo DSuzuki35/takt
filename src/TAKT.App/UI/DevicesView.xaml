@@ -1,0 +1,197 @@
+<UserControl x:Class="TAKT.App.UI.DevicesView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <UserControl.Resources>
+        <BooleanToVisibilityConverter x:Key="BoolToVisibility" />
+        <Style x:Key="DeviceStateStyle" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{StaticResource MutedTextBrush}" />
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding IsRunning}" Value="True">
+                    <Setter Property="Foreground" Value="{StaticResource HealthyBrush}" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding State}" Value="Starting">
+                    <Setter Property="Foreground" Value="{StaticResource WarningBrush}" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding State}" Value="Failed">
+                    <Setter Property="Foreground" Value="{StaticResource DangerBrush}" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding State}" Value="Invalidated">
+                    <Setter Property="Foreground" Value="{StaticResource DangerBrush}" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+    </UserControl.Resources>
+    <Border Padding="0" Style="{StaticResource AtlasCardStyle}">
+        <ScrollViewer MaxHeight="520" VerticalScrollBarVisibility="Auto">
+            <ItemsControl ItemsSource="{Binding Devices}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <GroupBox AutomationProperties.AutomationId="{Binding Id, StringFormat=DeviceRow-{0}}"
+                                  AutomationProperties.Name="{Binding Name, StringFormat=Device row for {0}}"
+                                  HorizontalContentAlignment="Stretch"
+                                  VerticalContentAlignment="Stretch">
+                            <GroupBox.Template>
+                                <ControlTemplate TargetType="{x:Type GroupBox}">
+                                    <ContentPresenter Content="{TemplateBinding Content}" />
+                                </ControlTemplate>
+                            </GroupBox.Template>
+                            <Border Padding="14,10"
+                                    BorderBrush="{StaticResource GraticuleBrush}"
+                                    BorderThickness="0,1,0,0">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="34" />
+                                    <ColumnDefinition Width="*" MinWidth="160" />
+                                    <ColumnDefinition Width="170" />
+                                    <ColumnDefinition Width="92" />
+                                    <ColumnDefinition Width="72" />
+                                </Grid.ColumnDefinitions>
+
+                                <CheckBox Grid.Column="0"
+                                          VerticalAlignment="Center"
+                                          AutomationProperties.Name="{Binding Name, StringFormat=Enable {0}}"
+                                          IsChecked="{Binding IsEnabled, UpdateSourceTrigger=PropertyChanged}"
+                                          ToolTip="{Binding Name, StringFormat=Send haptics to {0}}" />
+                                <StackPanel Grid.Column="1" Margin="0,0,12,0" VerticalAlignment="Center">
+                                    <TextBlock FontWeight="SemiBold"
+                                               Foreground="{StaticResource TraceBrush}"
+                                               Text="{Binding Name}"
+                                               TextTrimming="CharacterEllipsis"
+                                               ToolTip="{Binding Name}" />
+                                    <TextBlock Margin="0,2,0,0"
+                                               AutomationProperties.AutomationId="{Binding Id, StringFormat=BackendChannelsMetadata-{0}}"
+                                               FontFamily="{StaticResource MonoFont}"
+                                               FontSize="10"
+                                               Foreground="{StaticResource MutedTextBrush}">
+                                        <Run Text="{Binding Backend, Mode=OneWay}" />
+                                        <Run Text=" · " />
+                                        <Run Text="{Binding ChannelCount, Mode=OneWay, StringFormat={}{0} ch}" />
+                                    </TextBlock>
+                                </StackPanel>
+                                <StackPanel Grid.Column="2" Margin="0,0,12,0">
+                                    <TextBlock Style="{StaticResource AtlasEyebrowStyle}" Text="Requested / actual buffer" />
+                                    <ComboBox MinHeight="32"
+                                              Margin="0,3,0,0"
+                                              AutomationProperties.Name="{Binding Name, StringFormat=Buffer size for {0} in milliseconds}"
+                                              ItemsSource="{Binding AvailableBuffers}"
+                                              SelectedItem="{Binding BufferMilliseconds, UpdateSourceTrigger=PropertyChanged}"
+                                              ToolTip="Requested buffer; actual readout below">
+                                        <ComboBox.ItemTemplate>
+                                            <DataTemplate>
+                                                <TextBlock Text="{Binding StringFormat={}{0} ms}" />
+                                            </DataTemplate>
+                                        </ComboBox.ItemTemplate>
+                                    </ComboBox>
+                                    <TextBlock Margin="0,3,0,0"
+                                               FontFamily="{StaticResource MonoFont}"
+                                               FontSize="10"
+                                               Foreground="{StaticResource MutedTextBrush}"
+                                               Text="{Binding ActualBuffer}"
+                                               TextWrapping="Wrap" />
+                                </StackPanel>
+                                <StackPanel Grid.Column="3" Margin="0,0,4,0" VerticalAlignment="Center">
+                                    <TextBlock Style="{StaticResource AtlasEyebrowStyle}" Text="State" />
+                                    <TextBlock Margin="0,2,0,0"
+                                               Style="{StaticResource DeviceStateStyle}"
+                                               Text="{Binding State}"
+                                               TextAlignment="Right"
+                                               TextTrimming="CharacterEllipsis" />
+                                </StackPanel>
+                                <Button Grid.Column="4"
+                                        MinWidth="64"
+                                        VerticalAlignment="Center"
+                                        AutomationProperties.Name="{Binding Name, StringFormat=Play test tone on {0}}"
+                                        Command="{Binding TestToneCommand}"
+                                        Content="Test"
+                                        Style="{StaticResource AtlasSecondaryButtonStyle}"
+                                        ToolTip="Play a short 60 Hz test tone on this device" />
+
+                                <StackPanel Grid.Row="1"
+                                            Grid.Column="1"
+                                            Grid.ColumnSpan="4"
+                                            Margin="0,8,0,0"
+                                            Visibility="{Binding CanHoldFullVolume, Converter={StaticResource BoolToVisibility}}">
+                                    <TextBlock Style="{StaticResource AtlasEyebrowStyle}" Text="Windows volume / hold" />
+                                    <StackPanel Margin="0,3,0,0" Orientation="Horizontal">
+                                        <ProgressBar Width="52"
+                                                     AutomationProperties.Name="{Binding Name, StringFormat=Windows volume for {0}}"
+                                                     Style="{StaticResource TaktMeterStyle}"
+                                                     Value="{Binding SystemVolumePercent, Mode=OneWay}"
+                                                     Visibility="{Binding HasSystemVolume, Converter={StaticResource BoolToVisibility}}" />
+                                        <TextBlock Margin="6,0,0,0"
+                                                   VerticalAlignment="Center"
+                                                   FontFamily="{StaticResource MonoFont}"
+                                                   FontSize="10"
+                                                   Text="{Binding SystemVolumeText}"
+                                                   Visibility="{Binding HasSystemVolume, Converter={StaticResource BoolToVisibility}}" />
+                                        <CheckBox Margin="8,0,0,0"
+                                                  VerticalAlignment="Center"
+                                                  AutomationProperties.Name="{Binding Name, StringFormat=Hold Windows volume at 100 percent for {0}}"
+                                                  Content="hold"
+                                                  IsChecked="{Binding HoldFullVolume, UpdateSourceTrigger=PropertyChanged}"
+                                                  ToolTip="{Binding HoldFullVolumeHint}" />
+                                    </StackPanel>
+                                </StackPanel>
+
+                                <StackPanel Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="4">
+                                    <TextBlock Margin="0,8,0,0" Foreground="{StaticResource DangerBrush}" Text="{Binding FailureReason}" TextWrapping="Wrap">
+                                        <TextBlock.Style>
+                                            <Style TargetType="TextBlock">
+                                                <Setter Property="Visibility" Value="Visible" />
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding FailureReason}" Value="{x:Null}">
+                                                        <Setter Property="Visibility" Value="Collapsed" />
+                                                    </DataTrigger>
+                                                    <DataTrigger Binding="{Binding FailureReason}" Value="">
+                                                        <Setter Property="Visibility" Value="Collapsed" />
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </TextBlock.Style>
+                                    </TextBlock>
+                                    <TextBlock Margin="0,8,0,0" Foreground="{StaticResource WarningBrush}" Text="⚠ Default output: exclusive mode silences system audio" TextWrapping="Wrap">
+                                        <TextBlock.Style>
+                                            <Style TargetType="TextBlock">
+                                                <Setter Property="Visibility" Value="Collapsed" />
+                                                <Style.Triggers>
+                                                    <MultiDataTrigger>
+                                                        <MultiDataTrigger.Conditions>
+                                                            <Condition Binding="{Binding IsDefaultOutput}" Value="True" />
+                                                            <Condition Binding="{Binding IsEnabled}" Value="True" />
+                                                        </MultiDataTrigger.Conditions>
+                                                        <Setter Property="Visibility" Value="Visible" />
+                                                    </MultiDataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </TextBlock.Style>
+                                    </TextBlock>
+                                    <TextBlock Margin="0,8,0,0" Foreground="{StaticResource WarningBrush}" Text="{Binding SystemVolumeNote}" TextWrapping="Wrap">
+                                        <TextBlock.Style>
+                                            <Style TargetType="TextBlock">
+                                                <Setter Property="Visibility" Value="Visible" />
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding SystemVolumeNote}" Value="{x:Null}">
+                                                        <Setter Property="Visibility" Value="Collapsed" />
+                                                    </DataTrigger>
+                                                    <DataTrigger Binding="{Binding SystemVolumeNote}" Value="">
+                                                        <Setter Property="Visibility" Value="Collapsed" />
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </TextBlock.Style>
+                                    </TextBlock>
+                                </StackPanel>
+                            </Grid>
+                            </Border>
+                        </GroupBox>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+    </Border>
+</UserControl>

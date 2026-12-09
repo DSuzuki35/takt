@@ -1,0 +1,28 @@
+# .NET build outputs
+bin/
+obj/
+*.user
+*.suo
+
+# Test/coverage artifacts
+TestResults/
+coverage*.xml
+*.trx
+
+# IDE
+.vs/
+.idea/
+*.DotSettings.user
+
+# Publish output
+publish/
+artifacts/
+
+# Local agent state and credentials
+.claude/
+.superpowers/
+*.pfx
+*.p12
+
+# Local isolated development worktrees
+.worktrees/

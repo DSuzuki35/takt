@@ -1,0 +1,43 @@
+<Project>
+  <PropertyGroup>
+    <Version>1.0.2</Version>
+    <Authors>Dan Suzuki</Authors>
+    <Product>TAKT</Product>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <EnableNETAnalyzers>true</EnableNETAnalyzers>
+    <AnalysisLevel>latest-recommended</AnalysisLevel>
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+  </PropertyGroup>
+
+  <!--
+    Win32 version resource, added in v0.7.1. Not cosmetic: a PE with no Company, no
+    FileDescription and no Copyright is an unsigned binary that also declines to say who
+    wrote it or what it is, and Defender's ML models weigh exactly that combination.
+    Malware routinely ships blank version blocks; legitimate software almost never does.
+    This is the cheapest of the antivirus mitigations and the only one that costs nothing
+    at all — see docs/6-memo/antivirus.md for the rest, including the ones that need a
+    signing certificate.
+  -->
+  <PropertyGroup>
+    <Company>Dan Suzuki</Company>
+    <Copyright>Copyright © Dan Suzuki</Copyright>
+    <NeutralLanguage>en</NeutralLanguage>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <!-- FileDescription in the Win32 resource comes from AssemblyTitle, falling back to the
+         assembly name. Each project sets its own: a version block claiming every DLL is
+         "TAKT" is barely better than a blank one. -->
+  </PropertyGroup>
+
+  <!--
+    Stamps the compile date into the assembly so BuildExpiration can read it instead of
+    carrying a hand-maintained constant. That constant was bumped by hand at each release
+    and was missed for v0.6.6, which shipped claiming a 14-day trial while handing testers
+    12 — the same class of bug as the hardcoded version string removed in v0.6.2. Date only,
+    no time, so the generated attribute changes at most once a day rather than forcing a
+    rebuild on every single build.
+  -->
+  <ItemGroup>
+    <AssemblyMetadata Include="BuildDate" Value="$([System.DateTime]::UtcNow.ToString('yyyy-MM-dd'))" />
+  </ItemGroup>
+</Project>

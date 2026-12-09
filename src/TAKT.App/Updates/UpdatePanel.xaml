@@ -1,0 +1,18 @@
+<UserControl x:Class="TAKT.App.Updates.UpdatePanel"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <StackPanel>
+        <TextBlock Text="Software updates" FontWeight="SemiBold" FontSize="17" Foreground="{StaticResource TraceBrush}"/>
+        <TextBlock x:Name="Status" Margin="0,8,0,12" Foreground="{StaticResource TraceBrush}" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"/>
+        <CheckBox x:Name="Automatic" Content="Check and download automatically (once per day)" Click="ChangeAutomatic"/>
+        <TextBlock x:Name="Destination" Margin="0,12,0,6" Foreground="{StaticResource MutedTextBrush}" TextWrapping="Wrap"/>
+        <WrapPanel>
+            <Button x:Name="Check" Content="Check for updates" Margin="0,4,8,4" Click="CheckClick"/>
+            <Button x:Name="Browse" Content="Choose SimHub folder" Margin="0,4,8,4" Click="BrowseClick"/>
+            <Button x:Name="Forget" Content="Clear missing folder" Margin="0,4,8,4" Click="ForgetClick"/>
+            <Button x:Name="Install" Margin="0,4,8,4" Content="Install update" Click="InstallClick"/>
+            <Button x:Name="Notes" Content="Release notes" Margin="0,4,8,4" Click="NotesClick"/>
+            <Button x:Name="CancelCheck" Content="Cancel" Margin="0,4,8,4" Click="CancelClick"/>
+        </WrapPanel>
+    </StackPanel>
+</UserControl>

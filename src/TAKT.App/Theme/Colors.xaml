@@ -1,0 +1,35 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Color x:Key="InkColor">#0A0A0D</Color>
+    <Color x:Key="PanelColor">#0E0E12</Color>
+    <Color x:Key="GraticuleColor">#17FFFFFF</Color>
+    <Color x:Key="TraceColor">#F5F4F7</Color>
+    <Color x:Key="UltravioletColor">#9D6CFF</Color>
+    <Color x:Key="PaperColor">#F5F4F7</Color>
+
+    <!-- Accessibility palette. These colors are measured against PanelColor, which is
+         the background every control actually sits on. EdgeColor remains the visible
+         control boundary; AccentTextColor and MutedTextColor are reserved for text;
+         UltravioletColor is reserved for fills and trace accents. -->
+    <Color x:Key="EdgeColor">#4A4952</Color>
+    <Color x:Key="AccentTextColor">#C4B0FF</Color>
+    <Color x:Key="MutedTextColor">#8F8C9C</Color>
+    <Color x:Key="WarningColor">#FACC15</Color>
+    <Color x:Key="DangerColor">#FF6B6B</Color>
+    <Color x:Key="HealthyColor">#35B9A6</Color>
+    <Color x:Key="ComparisonColor">#FACC15</Color>
+
+    <SolidColorBrush x:Key="InkBrush" Color="{StaticResource InkColor}" />
+    <SolidColorBrush x:Key="PanelBrush" Color="{StaticResource PanelColor}" />
+    <SolidColorBrush x:Key="GraticuleBrush" Color="{StaticResource GraticuleColor}" />
+    <SolidColorBrush x:Key="TraceBrush" Color="{StaticResource TraceColor}" />
+    <SolidColorBrush x:Key="UltravioletBrush" Color="{StaticResource UltravioletColor}" />
+    <SolidColorBrush x:Key="PaperBrush" Color="{StaticResource PaperColor}" />
+    <SolidColorBrush x:Key="EdgeBrush" Color="{StaticResource EdgeColor}" />
+    <SolidColorBrush x:Key="AccentTextBrush" Color="{StaticResource AccentTextColor}" />
+    <SolidColorBrush x:Key="MutedTextBrush" Color="{StaticResource MutedTextColor}" />
+    <SolidColorBrush x:Key="WarningBrush" Color="{StaticResource WarningColor}" />
+    <SolidColorBrush x:Key="DangerBrush" Color="{StaticResource DangerColor}" />
+    <SolidColorBrush x:Key="HealthyBrush" Color="{StaticResource HealthyColor}" />
+    <SolidColorBrush x:Key="ComparisonBrush" Color="{StaticResource ComparisonColor}" />
+</ResourceDictionary>

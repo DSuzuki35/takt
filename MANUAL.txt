@@ -1,0 +1,50 @@
+TAKT | Quick start
+
+Requirements
+  Windows 10 or 11 x64, Microsoft .NET Desktop Runtime 10 x64, a haptic
+  audio interface and transducer. Install SimHub separately for game effects.
+  https://dotnet.microsoft.com/download/dotnet/10.0
+  https://www.simhubdash.com/
+
+Install or upgrade from 1.0.1
+  1. Close SimHub. Use Exit on the TAKT notification-area icon.
+  2. Extract the entire ZIP into a permanent location. Keep App, SimHubPlugin
+     and the files beside them together. Use a fresh folder for a manual update.
+  3. Copy the following files from SimHubPlugin into the same folder as
+     SimHubWPF.exe, replacing the three old copies together:
+       TAKT.Ipc.dll
+       TAKT.Plugin.dll
+       TAKT.Plugin.ShakeItAdapter.dll
+  4. Start App\TAKT.exe normally. In Output devices enable your transducer
+     interface. Lower the amplifier level before pressing Test. In Channels
+     & dynamics, test and name the physical outputs. Click Save.
+  5. Start SimHub, enable the TAKT plugin and open its TAKT page. Create or
+     select an effect in its embedded profile and assign the named channels.
+     TAKT renders tone effects. Non-tone and parametric engine rendering
+     are unsupported. For a direct hardware test, use Test inside TAKT.
+
+Updating
+  Under Settings > Software updates, choose the actual SimHub folder.
+  A newer stable release downloads automatically by default; installation
+  requires your confirmation. Close SimHub and verify the displayed paths.
+  App only updates the portable folder; copy its plugin DLLs before using
+  them with a separate SimHub install. Windows can ask permission to change
+  protected files. Run TAKT as a standard user.
+
+  The expiry date in the title bar is the build date plus 90 days. Audio
+  works through that date inclusive. An expired 1.0.2 or newer build opens
+  an update window. Version 1.0.1 requires the manual upgrade above.
+
+  If an update is interrupted, keep the journal, markers and backups. Close
+  SimHub and reopen TAKT from the same location to recover. If Windows
+  reports a conflict or access error, keep SimHub closed and follow:
+  https://github.com/DSuzuki35/takt/blob/main/docs/updates.md
+
+Help
+  Diagnostics > Open log folder opens the app logs. Personal preferences
+  normally live in %APPDATA%\TAKT\settings.json.
+  https://github.com/DSuzuki35/takt/blob/main/docs/user-guide.md
+  https://github.com/DSuzuki35/takt/blob/main/docs/troubleshooting.md
+
+  See LICENSE for TAKT's PolyForm Noncommercial license and
+  THIRD-PARTY-NOTICES.md for NAudio and the embedded fonts.

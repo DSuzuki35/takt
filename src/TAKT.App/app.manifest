@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Explicit application manifest, added in v0.7.1 as part of the antivirus mitigations.
+
+  The default manifest the SDK generates is adequate for running, but leaves two things
+  unstated that reputation and heuristic scanners read: the requested execution level and the
+  Windows versions the binary was built for. An application that does not declare
+  asInvoker is treated as legacy and may be probed for auto-elevation; declaring it says
+  plainly that TAKT never wants administrator rights, which is true — it renders audio and
+  reads a memory-mapped file, and nothing it does needs elevation.
+
+  See docs/6-memo/antivirus.md.
+-->
+<assembly manifestVersion="1.0" xmlns="urn:schemas-microsoft-com:asm.v1">
+  <assemblyIdentity version="1.0.0.0"
+                    name="TAKT.app"
+                    type="win32" />
+
+  <trustInfo xmlns="urn:schemas-microsoft-com:asm.v2">
+    <security>
+      <requestedPrivileges xmlns="urn:schemas-microsoft-com:asm.v3">
+        <!-- TAKT needs no elevation. Saying so is both true and useful to scanners. -->
+        <requestedExecutionLevel level="asInvoker" uiAccess="false" />
+      </requestedPrivileges>
+    </security>
+  </trustInfo>
+
+  <compatibility xmlns="urn:schemas-microsoft-com:compatibility.v1">
+    <application>
+      <!-- Windows 10 and 11. Without this the OS applies compatibility shims meant for
+           pre-8 software, and version-lying is itself a mild heuristic signal. -->
+      <supportedOS Id="{8e0f7a12-bfb3-4fe8-b9a5-48fd50a15a9a}" />
+      <supportedOS Id="{1f676c76-80e1-4239-95bb-83d0f6d0da78}" />
+      <supportedOS Id="{4a2f28e3-53b9-4441-ba9c-d69d4a4a6e38}" />
+      <supportedOS Id="{35138b9a-5d96-4fbd-8e2d-a2440225f93a}" />
+      <supportedOS Id="{e2011457-1546-43c5-a5fe-008deee3d3f0}" />
+    </application>
+  </compatibility>
+
+  <application xmlns="urn:schemas-microsoft-com:asm.v3">
+    <windowsSettings>
+      <!-- WPF already handles per-monitor DPI; declaring it keeps the shell from applying
+           bitmap stretching to the tray window on mixed-DPI setups. -->
+      <dpiAware xmlns="http://schemas.microsoft.com/SMI/2005/WindowsSettings">true/pm</dpiAware>
+      <dpiAwareness xmlns="http://schemas.microsoft.com/SMI/2016/WindowsSettings">permonitorv2,permonitor</dpiAwareness>
+      <longPathAware xmlns="http://schemas.microsoft.com/SMI/2016/WindowsSettings">true</longPathAware>
+    </windowsSettings>
+  </application>
+</assembly>

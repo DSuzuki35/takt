@@ -1,0 +1,55 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <PlatformTarget>x64</PlatformTarget>
+    <AssemblyName>TAKT</AssemblyName>
+    <Product>TAKT</Product>
+    <AssemblyTitle>TAKT — SimHub haptic audio bridge</AssemblyTitle>
+    <Description>Renders SimHub telemetry to multi-channel transducer outputs over WASAPI exclusive or ASIO.</Description>
+    <!-- Version intentionally NOT set here: Directory.Build.props is the single source. -->
+    <ApplicationIcon>Assets\takt.ico</ApplicationIcon>
+    <!-- Declares asInvoker and the supported Windows versions rather than leaving both
+         implicit. Part of the v0.7.1 antivirus work; see docs/6-memo/antivirus.md. -->
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ServerGarbageCollection>false</ServerGarbageCollection>
+    <ConcurrentGarbageCollection>true</ConcurrentGarbageCollection>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\Fonts\Inter.ttf" />
+    <Resource Include="Assets\Fonts\Archivo.ttf" />
+    <Resource Include="Assets\Fonts\DMMono-Regular.ttf" />
+    <Resource Include="Assets\Fonts\DMMono-Medium.ttf" />
+    <Resource Include="Assets\Fonts\OFL.txt" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="NAudio" Version="2.2.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\TAKT.Ipc\TAKT.Ipc.csproj" />
+    <ProjectReference Include="..\TAKT.Update\TAKT.Update.csproj" />
+    <ProjectReference Include="..\TAKT.Updater\TAKT.Updater.csproj" ReferenceOutputAssembly="false" />
+  </ItemGroup>
+
+  <Target Name="CopyUpdateHelper" AfterTargets="Build">
+    <ItemGroup>
+      <_HelperFile Include="$(MSBuildProjectDirectory)\..\TAKT.Updater\bin\$(Configuration)\net10.0-windows\TAKT.Updater.*" Exclude="**\*.pdb" />
+    </ItemGroup>
+    <Copy SourceFiles="@(_HelperFile)" DestinationFolder="$(OutDir)" SkipUnchangedFiles="true" />
+  </Target>
+
+  <ItemGroup>
+    <AssemblyAttribute Include="System.Runtime.CompilerServices.InternalsVisibleTo">
+      <_Parameter1>TAKT.App.Tests</_Parameter1>
+    </AssemblyAttribute>
+    <InternalsVisibleTo Include="TAKT.Update.Tests" />
+  </ItemGroup>
+
+</Project>

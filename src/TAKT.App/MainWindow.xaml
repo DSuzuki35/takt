@@ -1,0 +1,470 @@
+<Window x:Class="TAKT.App.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework" xmlns:ui="clr-namespace:TAKT.App.UI" Title="TAKT" Width="1320" Height="860" MinWidth="1000" MinHeight="700" Background="{StaticResource InkBrush}" ResizeMode="CanResize" WindowStyle="None" StateChanged="OnWindowStateChanged">
+    <shell:WindowChrome.WindowChrome>
+        <shell:WindowChrome CaptionHeight="54" GlassFrameThickness="0" ResizeBorderThickness="6" UseAeroCaptionButtons="False" />
+    </shell:WindowChrome.WindowChrome>
+    <Window.Resources>
+        <BooleanToVisibilityConverter x:Key="BoolToVisibility" />
+        <Style x:Key="ConnectionIndicatorStyle" TargetType="Ellipse">
+            <Setter Property="Fill" Value="{StaticResource MutedTextBrush}" />
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding IsPluginConnected}" Value="True">
+                    <Setter Property="Fill" Value="{StaticResource HealthyBrush}" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+        <Style x:Key="EngineIndicatorStyle" TargetType="Ellipse">
+            <Setter Property="Fill" Value="{StaticResource MutedTextBrush}" />
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding IsAnyEngineRunning}" Value="True">
+                    <Setter Property="Fill" Value="{StaticResource HealthyBrush}" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+        <Style x:Key="CaptionButtonStyle" TargetType="Button">
+            <Setter Property="Width" Value="46" />
+            <Setter Property="Height" Value="54" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Foreground" Value="{StaticResource TraceBrush}" />
+            <Setter Property="shell:WindowChrome.IsHitTestVisibleInChrome" Value="True" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Chrome" Background="{TemplateBinding Background}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Chrome" Property="Background" Value="#22FFFFFF" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="CaptionCloseButtonStyle" TargetType="Button" BasedOn="{StaticResource CaptionButtonStyle}">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Chrome" Background="{TemplateBinding Background}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Chrome" Property="Background" Value="#E81123" />
+                                <Setter Property="Foreground" Value="White" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="NavBaseStyle" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+            <Setter Property="Margin" Value="0,2" />
+            <Setter Property="Padding" Value="12,10" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderBrush" Value="Transparent" />
+            <Setter Property="Foreground" Value="{StaticResource MutedTextBrush}" />
+        </Style>
+        <Style x:Key="OverviewNavStyle" TargetType="Button" BasedOn="{StaticResource NavBaseStyle}">
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding IsOverviewPage}" Value="True">
+                    <Setter Property="Background" Value="#1A9D6CFF" />
+                    <Setter Property="BorderBrush" Value="{StaticResource GraticuleBrush}" />
+                    <Setter Property="Foreground" Value="{StaticResource TraceBrush}" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+        <Style x:Key="DevicesNavStyle" TargetType="Button" BasedOn="{StaticResource NavBaseStyle}">
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding IsOutputDevicesPage}" Value="True">
+                    <Setter Property="Background" Value="#1A9D6CFF" />
+                    <Setter Property="BorderBrush" Value="{StaticResource GraticuleBrush}" />
+                    <Setter Property="Foreground" Value="{StaticResource TraceBrush}" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+        <Style x:Key="ChannelsNavStyle" TargetType="Button" BasedOn="{StaticResource NavBaseStyle}">
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding IsChannelsAndDynamicsPage}" Value="True">
+                    <Setter Property="Background" Value="#1A9D6CFF" />
+                    <Setter Property="BorderBrush" Value="{StaticResource GraticuleBrush}" />
+                    <Setter Property="Foreground" Value="{StaticResource TraceBrush}" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+        <Style x:Key="DiagnosticsNavStyle" TargetType="Button" BasedOn="{StaticResource NavBaseStyle}">
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding IsDiagnosticsPage}" Value="True">
+                    <Setter Property="Background" Value="#1A9D6CFF" />
+                    <Setter Property="BorderBrush" Value="{StaticResource GraticuleBrush}" />
+                    <Setter Property="Foreground" Value="{StaticResource TraceBrush}" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+        <Style x:Key="SettingsNavStyle" TargetType="Button" BasedOn="{StaticResource NavBaseStyle}">
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding IsSettingsPage}" Value="True">
+                    <Setter Property="Background" Value="#1A9D6CFF" />
+                    <Setter Property="BorderBrush" Value="{StaticResource GraticuleBrush}" />
+                    <Setter Property="Foreground" Value="{StaticResource TraceBrush}" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+    </Window.Resources>
+    <Border x:Name="ShellRoot" Background="{StaticResource InkBrush}">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="54" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <Border Grid.Row="0" BorderBrush="{StaticResource GraticuleBrush}" BorderThickness="0,0,0,1">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" MinWidth="0" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0" Margin="24,0,0,0" IsHitTestVisible="False" Orientation="Horizontal" VerticalAlignment="Center">
+                        <Border Width="28" Height="28" Margin="0,0,14,0" Background="{StaticResource PanelBrush}" BorderBrush="{StaticResource GraticuleBrush}" BorderThickness="1" CornerRadius="8">
+                            <Path Data="{StaticResource TaktMarkGeometry}" Margin="5" Stretch="Uniform" Stroke="{StaticResource UltravioletBrush}" StrokeThickness="2" />
+                        </Border>
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <TextBlock AutomationProperties.Name="TAKT" FontFamily="{StaticResource WordmarkFont}" FontSize="14" FontWeight="Bold" Foreground="{StaticResource TraceBrush}" Text="TAKT" />
+                            <TextBlock Margin="12,2,0,0" FontFamily="{StaticResource MonoFont}" FontSize="10" Foreground="{StaticResource MutedTextBrush}" Text="by Dan Suzuki" />
+                        </StackPanel>
+                    </StackPanel>
+                    <TextBlock x:Name="ExpiryHint" Grid.Column="1" Margin="8,0" VerticalAlignment="Center" FontFamily="{StaticResource MonoFont}" FontSize="10" Foreground="{StaticResource AccentTextBrush}" TextTrimming="CharacterEllipsis" />
+                    <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                        <Label Margin="0,0,8,0"
+                               AutomationProperties.AutomationId="PluginConnectionStatus"
+                               AutomationProperties.LiveSetting="Polite"
+                               AutomationProperties.Name="{Binding PluginConnectionText}"
+                               ui:StatusLiveRegion.AnnounceOnNameChange="True"
+                               Style="{StaticResource AtlasToolbarPillStyle}">
+                            <StackPanel Orientation="Horizontal">
+                                <Ellipse Width="7" Height="7" Margin="0,0,8,0" Style="{StaticResource ConnectionIndicatorStyle}" />
+                                <TextBlock MaxWidth="112" FontSize="11" Foreground="{StaticResource MutedTextBrush}" Text="{Binding PluginConnectionText}" TextTrimming="CharacterEllipsis" />
+                            </StackPanel>
+                        </Label>
+                        <Label Margin="0,0,10,0"
+                               AutomationProperties.AutomationId="OutputTopologyStatus"
+                               AutomationProperties.LiveSetting="Polite"
+                               AutomationProperties.Name="{Binding OutputTopologySummary}"
+                               ui:StatusLiveRegion.AnnounceOnNameChange="True"
+                               Style="{StaticResource AtlasToolbarPillStyle}">
+                            <TextBlock FontFamily="{StaticResource MonoFont}" FontSize="10" Foreground="{StaticResource MutedTextBrush}" Text="{Binding OutputTopologySummary}" />
+                        </Label>
+                        <Button AutomationProperties.Name="Save settings" BorderThickness="0" Command="{Binding SaveCommand}" FontWeight="SemiBold" Style="{StaticResource AtlasPrimaryButtonStyle}" ToolTip="Save settings and window position" VerticalAlignment="Center" shell:WindowChrome.IsHitTestVisibleInChrome="True">
+                            <TextBlock Foreground="{StaticResource InkBrush}" Text="Save" />
+                        </Button>
+                        <Label Margin="8,0,0,0"
+                               Padding="0"
+                               VerticalAlignment="Center"
+                               AutomationProperties.AutomationId="SaveStatusMessage"
+                               AutomationProperties.LiveSetting="Polite"
+                               AutomationProperties.Name="{Binding SaveStatusText}"
+                               ui:StatusLiveRegion.AnnounceOnNameChange="True"
+                               Foreground="{StaticResource AccentTextBrush}"
+                               FontFamily="{StaticResource MonoFont}"
+                               FontSize="10"
+                               MaxWidth="108"
+                               Visibility="{Binding HasSaveStatus, Converter={StaticResource BoolToVisibility}}">
+                            <TextBlock Text="{Binding SaveStatusText}" TextTrimming="CharacterEllipsis" />
+                        </Label>
+                        <Border Width="16" />
+                        <Button x:Name="MinimizeButton" AutomationProperties.Name="Minimize" Click="OnMinimizeClick" FocusVisualStyle="{StaticResource TaktFocusVisual}" Style="{StaticResource CaptionButtonStyle}" ToolTip="Minimize">
+                            <Path Width="12" Height="12" Data="M1,7 L11,7" Stroke="{StaticResource TraceBrush}" StrokeThickness="1.5" />
+                        </Button>
+                        <Button x:Name="MaximizeButton" AutomationProperties.Name="Maximize" Click="OnMaximizeClick" FocusVisualStyle="{StaticResource TaktFocusVisual}" Style="{StaticResource CaptionButtonStyle}" ToolTip="Maximize">
+                            <Rectangle Width="10" Height="8" Stroke="{StaticResource TraceBrush}" StrokeThickness="1.3" />
+                        </Button>
+                        <Button x:Name="CloseButton" AutomationProperties.Name="Close" Click="OnCloseClick" FocusVisualStyle="{StaticResource TaktFocusVisual}" Style="{StaticResource CaptionCloseButtonStyle}" ToolTip="Close">
+                            <Path Width="12" Height="12" Data="M2,2 L10,10 M10,2 L2,10" Stroke="{StaticResource TraceBrush}" StrokeThickness="1.5" />
+                        </Button>
+                    </StackPanel>
+                </Grid>
+            </Border>
+            <Grid Grid.Row="1">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="222" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Border Grid.Column="0" Padding="16,26,16,18" Background="{StaticResource PanelBrush}" BorderBrush="{StaticResource GraticuleBrush}" BorderThickness="0,0,1,0">
+                    <DockPanel>
+                        <Border DockPanel.Dock="Bottom" Padding="14" Background="#07FFFFFF" BorderBrush="{StaticResource GraticuleBrush}" BorderThickness="1" CornerRadius="12">
+                            <StackPanel>
+                                <DockPanel Margin="0,0,0,9">
+                                    <TextBlock Style="{StaticResource AtlasEyebrowStyle}" Text="Audio engine" />
+                                    <Ellipse DockPanel.Dock="Right" Width="7" Height="7" Style="{StaticResource EngineIndicatorStyle}" />
+                                </DockPanel>
+                                <TextBlock Foreground="{StaticResource MutedTextBrush}" FontSize="9" Text="Backend" />
+                                <TextBlock Margin="0,2,0,7" FontFamily="{StaticResource MonoFont}" FontSize="9" Text="{Binding EngineBackendSummary}" TextTrimming="CharacterEllipsis" />
+                                <TextBlock Foreground="{StaticResource MutedTextBrush}" FontSize="9" Text="Actual buffer" />
+                                <TextBlock Margin="0,2,0,7" FontFamily="{StaticResource MonoFont}" FontSize="9" Text="{Binding ActualBufferSummary}" TextTrimming="CharacterEllipsis" />
+                                <TextBlock Foreground="{StaticResource MutedTextBrush}" FontSize="9" Text="Snapshot" />
+                                <TextBlock Margin="0,2,0,0" FontFamily="{StaticResource MonoFont}" FontSize="9" Text="{Binding SnapshotAgeText}" TextTrimming="CharacterEllipsis" />
+                            </StackPanel>
+                        </Border>
+                        <StackPanel>
+                            <TextBlock Style="{StaticResource AtlasEyebrowStyle}" Text="Workspace" />
+                            <Button Command="{Binding NavigateOverviewCommand}" Style="{StaticResource OverviewNavStyle}" ToolTip="Overview">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="22" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Foreground="{StaticResource UltravioletBrush}" Text="◇" />
+                                    <TextBlock Grid.Column="1" Text="Overview" />
+                                </Grid>
+                            </Button>
+                            <Button Command="{Binding NavigateOutputDevicesCommand}" Style="{StaticResource DevicesNavStyle}" ToolTip="Output devices">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="22" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Foreground="{StaticResource UltravioletBrush}" Text="▣" />
+                                    <TextBlock Grid.Column="1" Text="Output devices" />
+                                    <TextBlock Grid.Column="2" FontFamily="{StaticResource MonoFont}" FontSize="10" Text="{Binding ConfiguredOutputCount}" />
+                                </Grid>
+                            </Button>
+                            <Button Command="{Binding NavigateChannelsAndDynamicsCommand}" Style="{StaticResource ChannelsNavStyle}" ToolTip="Channels and dynamics">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="22" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Foreground="{StaticResource UltravioletBrush}" Text="≋" />
+                                    <TextBlock Grid.Column="1" Text="Channels &amp; dynamics" />
+                                    <TextBlock Grid.Column="2" FontFamily="{StaticResource MonoFont}" FontSize="10" Text="{Binding Channels.Count}" />
+                                </Grid>
+                            </Button>
+                            <Separator Margin="8,12" Background="{StaticResource GraticuleBrush}" />
+                            <Button Command="{Binding NavigateDiagnosticsCommand}" Style="{StaticResource DiagnosticsNavStyle}" ToolTip="Diagnostics">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="22" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Foreground="{StaticResource UltravioletBrush}" Text="◌" />
+                                    <TextBlock Grid.Column="1" Text="Diagnostics" />
+                                </Grid>
+                            </Button>
+                            <Button Command="{Binding NavigateSettingsCommand}" Style="{StaticResource SettingsNavStyle}" ToolTip="Settings">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="22" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Foreground="{StaticResource UltravioletBrush}" Text="⚙" />
+                                    <TextBlock Grid.Column="1" Text="Settings" />
+                                </Grid>
+                            </Button>
+                        </StackPanel>
+                    </DockPanel>
+                </Border>
+                <ScrollViewer Grid.Column="1" AutomationProperties.AutomationId="WorkspaceContentScroll" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+                    <Grid Margin="44,38,44,28" HorizontalAlignment="Stretch">
+                        <Grid Visibility="{Binding IsOverviewPage, Converter={StaticResource BoolToVisibility}}">
+                            <StackPanel>
+                                <TextBlock Style="{StaticResource AtlasEyebrowStyle}" Text="System" />
+                                <TextBlock Margin="0,6,0,6" FontSize="29" FontWeight="SemiBold" Foreground="{StaticResource TraceBrush}" Text="Overview" />
+                                <TextBlock Foreground="{StaticResource MutedTextBrush}" FontSize="14" Text="TAKT reports the current output state without changing the audio lifecycle." />
+                                <UniformGrid Margin="0,26,0,0" Columns="3">
+                                    <Border Margin="0,0,10,0" Style="{StaticResource AtlasCardStyle}">
+                                        <StackPanel>
+                                            <TextBlock Style="{StaticResource AtlasEyebrowStyle}" Text="Output devices" />
+                                            <TextBlock Margin="0,12,0,0" FontFamily="{StaticResource MonoFont}" FontSize="27" Text="{Binding ConfiguredOutputCount}" />
+                                            <TextBlock Margin="0,7,0,0" Foreground="{StaticResource MutedTextBrush}" FontSize="11" Text="Configured endpoints" />
+                                        </StackPanel>
+                                    </Border>
+                                    <Border Margin="5,0" Style="{StaticResource AtlasCardStyle}">
+                                        <StackPanel>
+                                            <TextBlock Style="{StaticResource AtlasEyebrowStyle}" Text="Channels" />
+                                            <TextBlock Margin="0,12,0,0" FontFamily="{StaticResource MonoFont}" FontSize="27" Text="{Binding Channels.Count}" />
+                                            <TextBlock Margin="0,7,0,0" Foreground="{StaticResource MutedTextBrush}" FontSize="11" Text="Physical output routes" />
+                                        </StackPanel>
+                                    </Border>
+                                    <Border Margin="10,0,0,0" Style="{StaticResource AtlasCardStyle}">
+                                        <StackPanel>
+                                            <TextBlock Style="{StaticResource AtlasEyebrowStyle}" Text="Actual buffer" />
+                                            <TextBlock Margin="0,12,0,0" FontFamily="{StaticResource MonoFont}" FontSize="15" Text="{Binding ActualBufferSummary}" TextTrimming="CharacterEllipsis" ToolTip="{Binding ActualBufferSummary}" />
+                                            <TextBlock Margin="0,12,0,0" Foreground="{StaticResource MutedTextBrush}" FontSize="11" Text="Driver-measured stream timing" />
+                                        </StackPanel>
+                                    </Border>
+                                </UniformGrid>
+                                <Border Margin="0,18,0,0" Style="{StaticResource AtlasCardStyle}">
+                                    <StackPanel>
+                                        <DockPanel LastChildFill="False">
+                                            <StackPanel>
+                                                <TextBlock Style="{StaticResource AtlasEyebrowStyle}" Text="Signal health" />
+                                                <TextBlock Margin="0,5,0,0" FontSize="17" FontWeight="SemiBold" Text="Recent output" />
+                                            </StackPanel>
+                                            <Label DockPanel.Dock="Right"
+                                                   Padding="0"
+                                                   HorizontalAlignment="Right"
+                                                   VerticalAlignment="Center"
+                                                   AutomationProperties.AutomationId="OverviewLiveStatus"
+                                                   AutomationProperties.Name="Live signal status">
+                                                <Border Style="{StaticResource AtlasCompactBadgeStyle}">
+                                                    <TextBlock Style="{StaticResource AtlasEyebrowStyle}" Text="Live" />
+                                                </Border>
+                                            </Label>
+                                        </DockPanel>
+                                        <Border Margin="0,18,0,0" Padding="14" Background="#08080B" BorderBrush="{StaticResource GraticuleBrush}" BorderThickness="1" CornerRadius="12">
+                                            <ui:ScopeControl Height="128" DeviceId="{Binding SelectedChannel.DeviceId}" LocalChannel="{Binding SelectedChannel.LocalChannelIndex}" ScopeSource="{Binding SelectedChannel.ScopeSource}" />
+                                        </Border>
+                                    </StackPanel>
+                                </Border>
+                            </StackPanel>
+                        </Grid>
+                        <Grid Visibility="{Binding IsOutputDevicesPage, Converter={StaticResource BoolToVisibility}}">
+                            <StackPanel>
+                                <Grid Margin="0,0,0,26">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel Grid.Column="0">
+                                        <TextBlock Style="{StaticResource AtlasEyebrowStyle}" Text="Hardware" />
+                                        <TextBlock Margin="0,6,0,6" FontSize="29" FontWeight="SemiBold" Foreground="{StaticResource TraceBrush}" Text="Output devices" />
+                                        <TextBlock Foreground="{StaticResource MutedTextBrush}" FontSize="14" Text="Choose the interfaces TAKT owns and verify the buffer they actually opened." />
+                                    </StackPanel>
+                                    <Button Grid.Column="1"
+                                            HorizontalAlignment="Right"
+                                            VerticalAlignment="Top"
+                                            AutomationProperties.Name="Refresh audio devices"
+                                            Command="{Binding RefreshDevicesCommand}"
+                                            Content="Refresh"
+                                            Style="{StaticResource AtlasSecondaryButtonStyle}"
+                                            ToolTip="Rescan for connected audio interfaces" />
+                                </Grid>
+                                <ui:DevicesView />
+                            </StackPanel>
+                        </Grid>
+                        <Grid Visibility="{Binding IsChannelsAndDynamicsPage, Converter={StaticResource BoolToVisibility}}">
+                            <StackPanel>
+                                <Grid Margin="0,0,0,22">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel Grid.Column="0">
+                                        <TextBlock Style="{StaticResource AtlasEyebrowStyle}" Text="Output tuning" />
+                                        <TextBlock Margin="0,6,0,6" FontSize="29" FontWeight="SemiBold" Foreground="{StaticResource TraceBrush}" Text="Channels &amp; dynamics" />
+                                        <TextBlock Foreground="{StaticResource MutedTextBrush}" FontSize="14" Text="Give overlapping effects room to breathe, then trim each physical channel." />
+                                    </StackPanel>
+                                    <Button Grid.Column="1"
+                                            MaxHeight="44"
+                                            VerticalAlignment="Top"
+                                            AutomationProperties.Name="Reset recommended"
+                                            Command="{Binding ResetRecommendedDynamicsCommand}"
+                                            Content="Reset recommended"
+                                            Style="{StaticResource AtlasSecondaryButtonStyle}"
+                                            ToolTip="Restore 6 dB headroom and the 85 percent limiter knee" />
+                                </Grid>
+                                <Border Margin="0,0,0,18" Padding="16" Background="#0C35B9A6" BorderBrush="#5935B9A6" BorderThickness="1" CornerRadius="12">
+                                    <DockPanel>
+                                        <StackPanel>
+                                            <TextBlock Foreground="{StaticResource HealthyBrush}" FontWeight="SemiBold" Text="Native-like mixing enabled" />
+                                            <TextBlock Margin="0,4,0,0" Foreground="{StaticResource MutedTextBrush}" FontSize="11" Text="Independent effect phases · soft peak protection · no added latency" />
+                                        </StackPanel>
+                                        <TextBlock DockPanel.Dock="Right" Style="{StaticResource AtlasEyebrowStyle}" Text="Recommended" />
+                                    </DockPanel>
+                                </Border>
+                                <ui:ChannelsView />
+                            </StackPanel>
+                        </Grid>
+                        <Grid Visibility="{Binding IsDiagnosticsPage, Converter={StaticResource BoolToVisibility}}">
+                            <StackPanel>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel Grid.Column="0">
+                                        <TextBlock Style="{StaticResource AtlasEyebrowStyle}" Text="Health &amp; measurement" />
+                                        <TextBlock Margin="0,6,0,6" FontSize="29" FontWeight="SemiBold" Foreground="{StaticResource TraceBrush}" Text="Diagnostics" />
+                                        <TextBlock Foreground="{StaticResource MutedTextBrush}" FontSize="14" Text="Inspect signal timing and device recovery without crowding the tuning workflow." />
+                                    </StackPanel>
+                                    <Button Grid.Column="1"
+                                            MaxHeight="44"
+                                            VerticalAlignment="Top"
+                                            AutomationProperties.Name="Open log folder"
+                                            Command="{Binding OpenLogFolderCommand}"
+                                            Content="Open log folder"
+                                            Style="{StaticResource AtlasSecondaryButtonStyle}"
+                                            ToolTip="Open the folder containing TAKT diagnostics logs" />
+                                </Grid>
+                                <ui:StatusBarView Margin="0,26,0,0" />
+                                <Border Margin="0,18,0,0" Style="{StaticResource AtlasCardStyle}">
+                                    <StackPanel>
+                                        <TextBlock Style="{StaticResource AtlasEyebrowStyle}" Text="Latency benchmark" />
+                                        <TextBlock Margin="0,5,0,16" FontSize="17" FontWeight="SemiBold" Text="Measure click-to-DAC latency" />
+                                        <ui:LatencyView DataContext="{Binding Latency}" />
+                                    </StackPanel>
+                                </Border>
+                            </StackPanel>
+                        </Grid>
+                        <Grid Visibility="{Binding IsSettingsPage, Converter={StaticResource BoolToVisibility}}">
+                            <StackPanel>
+                                <TextBlock Style="{StaticResource AtlasEyebrowStyle}" Text="Application" />
+                                <TextBlock Margin="0,6,0,6" FontSize="29" FontWeight="SemiBold" Foreground="{StaticResource TraceBrush}" Text="Settings" />
+                                <TextBlock Foreground="{StaticResource MutedTextBrush}" FontSize="14" Text="Startup, lifecycle, and experimental device options." />
+                                <Border Margin="0,26,0,0" Style="{StaticResource AtlasCardStyle}">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="48" />
+                                        </Grid.ColumnDefinitions>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto" />
+                                            <RowDefinition Height="Auto" />
+                                            <RowDefinition Height="Auto" />
+                                            <RowDefinition Height="Auto" />
+                                            <RowDefinition Height="Auto" />
+                                            <RowDefinition Height="Auto" />
+                                            <RowDefinition Height="Auto" />
+                                        </Grid.RowDefinitions>
+                                        <StackPanel Grid.Row="0" Grid.Column="0" Margin="0,0,24,0">
+                                                <TextBlock FontWeight="SemiBold" Text="Start with SimHub" />
+                                                <TextBlock Margin="0,5,0,0" Foreground="{StaticResource MutedTextBrush}" FontSize="11" Text="Launch TAKT automatically when the TAKT SimHub plugin starts." />
+                                        </StackPanel>
+                                        <CheckBox Grid.Row="0" Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Center" AutomationProperties.Name="Start with SimHub" IsChecked="{Binding StartWithSimHub}" ToolTip="Launch TAKT automatically when SimHub starts" />
+                                        <Separator Grid.Row="1" Grid.ColumnSpan="2" Background="{StaticResource GraticuleBrush}" />
+                                        <StackPanel Grid.Row="2" Grid.Column="0" Margin="0,18,24,18">
+                                                <TextBlock FontWeight="SemiBold" Text="Close with SimHub" />
+                                                <TextBlock Margin="0,5,0,0" Foreground="{StaticResource MutedTextBrush}" FontSize="11" Text="Exit after SimHub closes and its heartbeat expires." />
+                                        </StackPanel>
+                                        <CheckBox Grid.Row="2" Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Center" AutomationProperties.Name="Close with SimHub" IsChecked="{Binding CloseWithSimHub}" ToolTip="Close TAKT automatically after SimHub exits" />
+                                        <Separator Grid.Row="3" Grid.ColumnSpan="2" Background="{StaticResource GraticuleBrush}" />
+                                        <StackPanel Grid.Row="4" Grid.Column="0" Margin="0,18,24,18">
+                                                <TextBlock FontWeight="SemiBold" Text="Start minimized" />
+                                                <TextBlock Margin="0,5,0,0" Foreground="{StaticResource MutedTextBrush}" FontSize="11" Text="Open TAKT in the notification area." />
+                                        </StackPanel>
+                                        <CheckBox Grid.Row="4" Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Center" AutomationProperties.Name="Start minimized" IsChecked="{Binding StartMinimized}" ToolTip="Start TAKT hidden in the notification area" />
+                                        <Separator Grid.Row="5" Grid.ColumnSpan="2" Background="{StaticResource GraticuleBrush}" />
+                                        <StackPanel Grid.Row="6" Grid.Column="0" Margin="0,18,24,0">
+                                                <TextBlock FontWeight="SemiBold" Text="ASIO devices" />
+                                                <TextBlock Margin="0,5,0,0" Foreground="{StaticResource MutedTextBrush}" FontSize="11" Text="Experimental compatibility for interfaces whose Windows endpoints hide channels." />
+                                        </StackPanel>
+                                        <CheckBox Grid.Row="6" Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Center" AutomationProperties.Name="ASIO devices experimental" IsChecked="{Binding EnableAsio}" ToolTip="Offer installed ASIO drivers alongside Windows outputs" />
+                                    </Grid>
+                                </Border>
+                                <Border Margin="0,16,0,0" Style="{StaticResource AtlasCardStyle}">
+                                    <updates:UpdatePanel xmlns:updates="clr-namespace:TAKT.App.Updates" x:Name="Updates"/>
+                                </Border>
+                            </StackPanel>
+                        </Grid>
+                    </Grid>
+                </ScrollViewer>
+            </Grid>
+        </Grid>
+    </Border>
+</Window>

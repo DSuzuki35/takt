@@ -1,0 +1,46 @@
+<Project Sdk="Microsoft.NET.Sdk.WindowsDesktop">
+
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <AssemblyName>TAKT.Plugin</AssemblyName>
+    <UseWPF>true</UseWPF>
+    <SimHubDir Condition="'$(SimHubDir)' == ''">C:\Program Files (x86)\SimHub</SimHubDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="..\Shared\UpdateMarkers.cs" Link="UpdateMarkers.cs" />
+    <Reference Include="Newtonsoft.Json">
+      <HintPath>$(SimHubDir)\Newtonsoft.Json.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="log4net">
+      <HintPath>$(SimHubDir)\log4net.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="SimHub.Logging">
+      <HintPath>$(SimHubDir)\SimHub.Logging.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="SimHub.Plugins">
+      <HintPath>$(SimHubDir)\SimHub.Plugins.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="GameReaderCommon">
+      <HintPath>$(SimHubDir)\GameReaderCommon.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+  </ItemGroup>
+
+  <Target Name="DeployTaktPlugin" AfterTargets="Build" Condition="'$(DesignTimeBuild)' != 'true' and '$(SkipSimHubDeploy)' != 'true'">
+    <Copy SourceFiles="$(TargetPath)"
+          DestinationFolder="$(SimHubDir)"
+          ContinueOnError="WarnAndContinue">
+      <Output TaskParameter="CopiedFiles" ItemName="_TaktCopiedPlugin" />
+    </Copy>
+    <Warning Code="TAKT001"
+             Text="[TAKT] could not copy the plugin to '$(SimHubDir)'. The folder may not be writable; the build continues. Grant the one-time SimHub ACL or override SimHubDir."
+             Condition="'@(_TaktCopiedPlugin)' == ''" />
+  </Target>
+
+</Project>

@@ -1,0 +1,21 @@
+<svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <clipPath id="tile"><rect x="0" y="0" width="512" height="512" rx="115"/></clipPath>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="10" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <g clip-path="url(#tile)">
+    <rect width="512" height="512" fill="#0B0D12"/>
+    <!-- oscilloscope graticule, quiet -->
+    <g stroke="#1C2030" stroke-width="2">
+      <path d="M128 0 V512 M256 0 V512 M384 0 V512"/>
+      <path d="M0 128 H512 M0 256 H512 M0 384 H512"/>
+    </g>
+    <!-- clock trace -->
+    <path d="M56 352 H140 V160 H246 V352 H352 V160 H456"
+          fill="none" stroke="#7059DD" stroke-width="34"
+          stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)"/>
+  </g>
+</svg>

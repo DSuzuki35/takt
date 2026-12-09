@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <AssemblyName>TAKT.Ipc</AssemblyName>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <AssemblyTitle>TAKT shared-memory IPC</AssemblyTitle>
+    <Description>Shared-memory snapshot and channel-map protocol between the TAKT app and its SimHub plugin.</Description>
+  </PropertyGroup>
+
+</Project>
